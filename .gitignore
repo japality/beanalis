@@ -1,0 +1,26 @@
+node_modules/
+build/
+dist/
+dist/releases/
+out/
+*.vsix
+.env
+.env.local
+.env.*.local
+key.txt
+*.pem
+.DS_Store
+.turbo/
+*.log
+.vscode-test/
+coverage/
+.beanalis/
+!.beanalis/routing.config.yaml
+!.beanalis/code-index.embeddings.json
+
+# CLI bundle artifacts (built by pnpm --filter beanalis run bundle)
+apps/cli/dist/beanalis.cjs
+apps/cli/dist/beanalis.cjs.map
+apps/cli/dist/beanalis.mjs
+apps/cli/dist/beanalis.mjs.map
+apps/cli/dist/routing.config.yaml

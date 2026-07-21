@@ -1,0 +1,56 @@
+# BeanAlis routing configuration
+# Copy to .beanalis/routing.config.yaml in your workspace to override.
+
+version: 1
+defaultModel: anthropic/claude-sonnet-4
+
+rules:
+  - task: code_generation
+    primary: anthropic/claude-sonnet-4
+    fallback: [openai/gpt-4o-mini]
+    description: Code generation
+
+  - task: code_completion
+    primary: openai/gpt-4o-mini
+    fallback: [anthropic/claude-sonnet-4]
+    description: Inline completion
+
+  - task: code_review
+    primary: anthropic/claude-sonnet-4
+    fallback: [openai/gpt-4o]
+    description: Code review
+
+  - task: refactoring
+    primary: anthropic/claude-sonnet-4
+    fallback: [openai/gpt-4o-mini]
+    description: Refactoring
+
+  - task: debugging
+    primary: openai/gpt-4o
+    fallback: [anthropic/claude-sonnet-4]
+    description: Debugging
+
+  - task: test_generation
+    primary: anthropic/claude-sonnet-4
+    fallback: [openai/gpt-4o-mini]
+    description: Test generation
+
+  - task: reasoning
+    primary: openai/gpt-4o
+    fallback: [anthropic/claude-sonnet-4]
+    description: Complex reasoning
+
+  - task: vision
+    primary: openai/gpt-4o
+    fallback: [anthropic/claude-sonnet-4]
+    description: Vision tasks
+
+  - task: fast
+    primary: openai/gpt-4o-mini
+    fallback: [anthropic/claude-sonnet-4]
+    description: Fast Q&A
+
+  - task: chat
+    primary: anthropic/claude-sonnet-4
+    fallback: [openai/gpt-4o-mini]
+    description: General chat

@@ -1,0 +1,56 @@
+{
+  "name": "beanalis",
+  "version": "0.0.1",
+  "description": "BeanAlis CLI — multi-model coding agent",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/japality/beanalis.git",
+    "directory": "apps/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "cli",
+    "coding-agent",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "beanalis": "./bin/beanalis",
+    "ba": "./bin/beanalis"
+  },
+  "files": [
+    "bin/beanalis",
+    "dist/beanalis.cjs",
+    "dist/beanalis.cjs.map",
+    "dist/routing.config.yaml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "bundle": "node esbuild.mjs",
+    "prepack": "pnpm run build && pnpm run bundle",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "@beanalis/agent-runtime": "workspace:*",
+    "@beanalis/index-engine": "workspace:*",
+    "@beanalis/mcp-client": "workspace:*",
+    "@beanalis/memory-store": "workspace:*",
+    "@beanalis/model-router": "workspace:*",
+    "@beanalis/shared-types": "workspace:*",
+    "@beanalis/telemetry": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  },
+  "author": "Japality Limited"
+}

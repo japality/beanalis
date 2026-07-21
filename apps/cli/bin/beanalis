@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# BeanAlis CLI launcher — works from git dev tree or ~/.beanalis install.
+set -euo pipefail
+
+if [[ -n "${BEANALIS_HOME:-}" && -f "$BEANALIS_HOME/lib/beanalis.cjs" ]]; then
+  ROOT="$BEANALIS_HOME"
+elif [[ -n "${BEANALIS_HOME:-}" && -f "$BEANALIS_HOME/lib/beanalis.mjs" ]]; then
+  ROOT="$BEANALIS_HOME"
+elif SCRIPT="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || realpath "${BASH_SOURCE[0]}")"; then
+  BIN_DIR="$(cd "$(dirname "$SCRIPT")" && pwd)"
+  PKG_ROOT="$(cd "$BIN_DIR/.." && pwd)"
+  if [[ -f "$PKG_ROOT/dist/beanalis.cjs" ]]; then
+    ROOT="$PKG_ROOT"
+    export BEANALIS_HOME="${BEANALIS_HOME:-$ROOT}"
+  elif [[ -f "$PKG_ROOT/dist/beanalis.mjs" ]]; then
+    ROOT="$PKG_ROOT"
+    export BEANALIS_HOME="${BEANALIS_HOME:-$ROOT}"
+  elif [[ -f "$HOME/.beanalis/lib/beanalis.cjs" || -f "$HOME/.beanalis/lib/beanalis.mjs" ]]; then
+    ROOT="$HOME/.beanalis"
+  else
+    echo "beanalis: install CLI with: curl -fsSL https://get.beanalis.dev | sh" >&2
+    echo "  or from repo: ./scripts/install-cli.sh --local" >&2
+    exit 1
+  fi
+else
+  ROOT="${BEANALIS_HOME:-$HOME/.beanalis}"
+fi
+
+export BEANALIS_HOME="$ROOT"
+export BEANALIS_ROUTING_FALLBACK="${BEANALIS_ROUTING_FALLBACK:-$ROOT/lib/routing.config.yaml}"
+
+ENTRY="$ROOT/lib/beanalis.cjs"
+[[ -f "$ENTRY" ]] || ENTRY="$ROOT/lib/beanalis.mjs"
+[[ -f "$ENTRY" ]] || ENTRY="$ROOT/dist/beanalis.cjs"
+[[ -f "$ENTRY" ]] || ENTRY="$ROOT/dist/beanalis.mjs"
+
+if [[ ! -f "$ENTRY" ]]; then
+  echo "beanalis: missing $ENTRY — reinstall the CLI" >&2
+  exit 1
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "beanalis: Node.js 20+ required (https://nodejs.org)" >&2
+  exit 1
+fi
+
+exec node "$ENTRY" "$@"

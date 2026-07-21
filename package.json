@@ -1,0 +1,35 @@
+{
+  "name": "beanalis",
+  "private": true,
+  "version": "0.0.1",
+  "description": "BeanAlis monorepo — multi-model AI coding CLI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/japality/beanalis.git"
+  },
+  "homepage": "https://github.com/japality/beanalis#readme",
+  "bugs": {
+    "url": "https://github.com/japality/beanalis/issues"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "ci": "bash scripts/ci.sh",
+    "compliance": "bash scripts/compliance-check.sh",
+    "verify:release": "bash scripts/verify-release.sh",
+    "cli": "bash apps/cli/bin/beanalis",
+    "cli:install": "bash scripts/install-cli.sh --local",
+    "cli:release": "bash scripts/build-cli-release.sh"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Japality Limited"
+}
